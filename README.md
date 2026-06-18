@@ -1,5 +1,15 @@
-imdb-postgres
+imdb-postgresql
 -------------
+
+## Introduction
+
+This project makes it dead simple to spin up a fully-loaded IMDb database on your local machine. It packages the official [IMDb Non-Commercial Datasets](https://developer.imdb.com/non-commercial-datasets/) into a ready-to-query PostgreSQL instance, so you can explore movies, ratings, cast, crew, and more without any manual data wrangling.
+
+Whether you're building a personal project, learning SQL, or just curious about film data, this gives you a rich dataset with proper relational structure - titles, people, episodes, ratings, and alternative titles - all normalized and indexed for you.
+
+> **Note:** Data is sourced directly from IMDb under their non-commercial use terms. This image is not affiliated with or endorsed by IMDb.
+
+---
 
 Docker image that downloads the [IMDb Non-Commercial Datasets](https://developer.imdb.com/non-commercial-datasets/) and serves on postgres
 
@@ -14,7 +24,7 @@ docker run \
   --name imdb \
   -p 5432:5432 \
   -v imdb_data:/var/lib/postgresql/data \
-  betafcc/imdb-postgres:latest
+  abanda/imdb-postgresql:latest
 ```
 
 This will download all the data and mount it to a volume `imdb_data` so that it persists across container restarts.
